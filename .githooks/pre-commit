@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+while IFS= read -r -d '' file; do
+  case "$file" in
+    *.astro|*.css|*.js|*.json|*.md|*.mjs|*.ts|*.yaml|*.yml)
+      git show ":$file" | bun x --no-install prettier --check --stdin-filepath "$file"
+      ;;
+  esac
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+bun run lint
