@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import { projects } from '../data/portfolio';
+const [atria, cki, meglio] = projects;
+const rows = [
+  [
+    { project: meglio, piece: meglio.gallery[6] },
+    { project: atria, piece: atria.gallery[6] },
+    { project: cki, piece: cki.cover },
+    { project: meglio, piece: meglio.gallery[4] },
+  ],
+  [
+    { project: atria, piece: atria.cover },
+    { project: meglio, piece: meglio.cover },
+    { project: cki, piece: cki.preview },
+    { project: atria, piece: atria.gallery[4] },
+  ],
+];
+---
+
+<section class="hero" aria-labelledby="hero-title" data-mosaic>
+  <div class="mosaic" aria-hidden="true">
+    {rows.map((row, rowIndex) => (
+      <div class:list={['mosaic-row', { reverse: rowIndex === 1 }]}>
+        <div class="mosaic-track">
+          {[0, 1].map(() => (
+            <div class="mosaic-set">
+              {row.map(({ piece }) => (
+                <div class="mosaic-tile">
+                  <Image
+                    src={piece.src}
+                    alt=""
+                    widths={[400, 700]}
+                    sizes="(max-width: 600px) 65vw, 34vw"
+                    loading={rowIndex === 0 ? 'eager' : 'lazy'}
+                    quality={80}
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-copy">
+    <p class="eyebrow">identidad visual · dirección de arte · brand spaces</p>
+    <h1 id="hero-title" lang="en">
+      we build
+      <br />
+      <span>brand worlds.</span>
+    </h1>
+  </div>
+  <div class="hero-bottom">
+    <a href="#proyectos">explorar proyectos</a>
+
+    <button
+      type="button"
+      class="motion-control"
+      aria-pressed="false"
+      data-motion-toggle
+    >
+      <span class="pause-symbol" aria-hidden="true">
+        Ⅱ
+      </span>
+      <span data-motion-label>pausar movimiento</span>
+    </button>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { projects } from '../../data/portfolio';
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+const { project, next } = Astro.props;
+---
+
+<Layout
+  title={`${project.name} — Lara Gorecki`}
+  description={project.description}
+>
+  <section class="case-intro section-pad">
+    <a class="text-link" href="/#proyectos">
+      todos los proyectos
+    </a>
+    <div class="case-title-row">
+      <h1>{project.name}</h1>
+      <p>{project.subtitle}</p>
+    </div>
+    <div class="case-info">
+      <p>{project.description}</p>
+      <ul aria-label="Disciplinas">
+        {project.disciplines.map((discipline) => (
+          <li>{discipline}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <div class="case-cover" style={`--project-color:${project.color}`}>
+    <Image
+      src={project.cover.src}
+      alt={project.cover.alt}
+      widths={[640, 1000, 1440, 1800]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      transition:name={`project-${project.slug}`}
+    />
+  </div>
+  <section
+    class="case-gallery section-pad"
+    aria-label={`Galería de ${project.name}`}
+  >
+    {project.gallery.map((piece, index) => (
+      <figure
+        class:list={['case-piece', { 'case-piece-wide': index % 3 === 0 }]}
+      >
+        <Image
+          src={piece.src}
+          alt={piece.alt}
+          widths={[480, 800, 1200, 1800]}
+          sizes={index % 3 === 0 ? '96vw' : '(max-width: 767px) 94vw, 48vw'}
+          quality={85}
+        />
+      </figure>
+    ))}
+  </section>
+  <div class="case-credit section-pad">
+    <p>Diseño de Lara Gorecki.</p>
+    <a class="text-link" href={project.source} target="_blank" rel="noreferrer">
+      ver presentación original
+    </a>
+  </div>
+  <section class="next-project section-pad">
+    <p class="eyebrow">siguiente proyecto</p>
+    <a href={`/proyectos/${next.slug}/`}>
+      <h2>{next.name}</h2>
+      <div class="next-image">
+        <Image
+          src={next.cover.src}
+          alt={next.cover.alt}
+          widths={[640, 1000]}
+          sizes="(max-width: 767px) 90vw, 45vw"
+        />
+      </div>
+    </a>
+  </section>
+</Layout>
