@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import type { projects } from '../data/portfolio';
+interface Props {
+  project: (typeof projects)[number];
+  index: number;
+}
+const { project, index } = Astro.props;
+---
+
+<article class:list={['project-card', `project-card-${index}`]}>
+  <a
+    href={`/proyectos/${project.slug}/`}
+    class="project-image-link"
+    aria-label={`Ver proyecto ${project.name}`}
+  >
+    <div class="project-image" style={`--project-color:${project.color}`}>
+      <Image
+        src={project.cover.src}
+        alt={project.cover.alt}
+        widths={[480, 800, 1200, 1800]}
+        sizes={
+          index === 2
+            ? '(max-width: 767px) 94vw, 96vw'
+            : '(max-width: 767px) 94vw, 60vw'
+        }
+        quality={85}
+        transition:name={`project-${project.slug}`}
+      />
+      <Image
+        class="project-preview"
+        src={project.preview.src}
+        alt=""
+        widths={[480, 800, 1200]}
+        sizes="(max-width: 767px) 94vw, 60vw"
+        quality={82}
+      />
+      <span class="project-open" aria-hidden="true">
+        ver proyecto
+      </span>
+    </div>
+    <div class="project-caption">
+      <h3>
+        {project.name}
+        <span>{project.subtitle}</span>
+      </h3>
+      <p>{project.disciplines.slice(0, 2).join(' / ')}</p>
+    </div>
+  </a>
+</article>
